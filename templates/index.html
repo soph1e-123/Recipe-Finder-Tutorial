@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+	<div id="search-bar" class="content-box">
+    	<h2>Recipe Search</h2>
+	
+    	<form method="POST" class="search-form">
+			<!--input box for search query-->
+			<input type="text" id="query" name="query" placeholder="Search">
+			<!--input box for ingredients-->
+       		<input type="text" id="ingredient" name="ingredient" placeholder="Ingredients">
+			<!--dropdown menu for cuisines-->
+			<select name="cuisine" id="cuisine" multiple>
+          		{% for c in potential_cuisines %}
+          			<option value={{c}}>{{c}}</option>
+          		{% endfor %}
+      		</select>
+			<!--dropdown menu for diet-->
+			<select name="diet" id="diet" multiple>
+				{% for d in potential_diets %}
+					<option value={{d}}>{{d}}</option>
+				{% endfor %}
+			</select>
+       		<button type="submit">Search</button>
+   		</form>
+	</div>
+
+	{% if results and results != "Error" %}
+		<p id="results-for-text">Showing search results for: {{results.query}}, {{results.ingredients}}, {{results.cuisine}}, {{results.diet}}</p>
+		<ul id="results-box" class="content-box">
+			{% for r in results.recipes %}
+				<li class="search-result">
+					<a href="{{ url_for('recipe_detail', recipe_id=r.recipe_id) }}" target="_blank">
+						<div class="recipe-img">
+							<img src={{r.image_link}} alt={{r.name}}>
+							<div class="img-text">{{ r.name }}</div>
+						</div>
+					</a>
+				</li>
+			{% endfor %}
+      	</ul>
+		
+	{% elif results == "Error" %}
+		<p>Error occurred: could not find recipes</p>
+   	{% endif %}
+</body>
+</html>

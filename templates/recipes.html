@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+      <title>{{results.name}}</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+<body>
+	{% if results %}
+
+	<div class="content-box">
+    	<h1 class="recipe-title">{{results.name}}</h1>
+		<h3 class="subheading">{{results.servings}} servings  |  {{results.time}} minutes to make</h3>
+    	<p>Source: {{results.source_name}} <a href={{results.sourceURL}}>{{results.sourceURL}}</a></p>
+  	</div>
+
+  	<div class="content-box" id="ingredient-box">
+
+		<div id="ingredient-list">
+			<h3>Ingredients:</h3>
+			<ul>
+			{% for ingredient in results.ingredients %}
+				<li>{{ingredient}}</li>
+			{% endfor %}
+			</ul>
+		</div>
+
+		<img src={{results.image}}>
+  	</div>
+
+	<div class="content-box" id="method">
+		<h3>Method:</h3>
+		<ol>
+		{% for step in results.steps %}
+			<li>{{step}}</li>
+		{% endfor %}
+		</ol>
+		<a href="/">Back</a>
+	</div>
+	{% else %}
+	<p>Could not find recipe details</p>
+	<a href="/">Back</a>
+	{% endif %}
+
+</body>
+</html>

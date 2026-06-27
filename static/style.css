@@ -1,0 +1,158 @@
+/* BOTH PAGES */
+
+body {
+    background-image: url("bg.jpg");
+    background-size:50%;
+    background-repeat: repeat;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: #FFEDDF;
+}
+
+img {
+    width: 100%;
+    border-radius: 10%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+ul {
+    list-style-type: none;
+}
+
+a{
+    color:#DCEDC8
+}
+
+a:hover{
+    color:#74A12E;
+}
+
+.content-box {
+    width: 70vw;
+    background: #86615C;
+    padding: 20px;
+    margin: 40px auto 0 auto;
+    border-radius: 10px;
+    box-sizing: border-box;
+    color:#FFEDDF;
+}
+
+
+/* SEARCH PAGE */
+
+/* Search Bar */
+
+.search-form {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#search-bar {
+    flex-direction: column;
+}
+
+#search-bar input {
+    border: none;
+    padding: 20px;
+    border-radius: 6px;
+    font-size:16px;
+    min-width:0;
+    margin-right: 10px;
+}
+
+#search-bar button {
+    background: white;
+    cursor: pointer;
+    border: none;
+    padding: 20px;
+    border-radius: 6px;
+    font-size:16px;
+    min-width:0;
+    margin-right: 10px;
+}
+
+#search-bar button:hover {
+    background: #DCEDC8;
+}
+
+#search-bar select {
+    border-radius:6px;
+    margin-right:10px;
+}
+
+/* Results Box */
+
+#results-for-text {
+    color: #170F11
+}
+
+#results-box {
+    flex-direction: row;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.search-result {
+    display:inline-block;
+    width:32%;
+}
+
+.recipe-img {
+    position:relative;
+}
+
+.recipe-img::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0); /* transparent by default */
+    transition: background 0.3s ease;
+    border-radius: 10%;
+    z-index:1;
+}
+
+.recipe-img:hover::after{
+    background: rgba(0,0,0,0.3);
+}
+
+.img-text {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-decoration:none;
+    color:#FFEDDF;
+    text-shadow: -1px -1px 0 #170F11, 1px -1px 0 #170F11, -1px 1px 0 #170F11, 1px 1px 0 #170F11;
+    font-weight:bold;
+    z-index: 2;
+}
+
+
+/* RECIPE DETAILS PAGE */
+
+#ingredient-box {
+    display:flex;
+    gap:30px;
+    text-align:left;
+}
+
+#ingredient-box ul{
+    list-style-type:circle;
+}
+
+#ingredient-box img{
+    display:inline-block;
+    width:40%;
+}
+
+#ingredient-list{
+    display:inline-block;
+    width:50%;
+}
+
+#method {
+    text-align:left;
+}
